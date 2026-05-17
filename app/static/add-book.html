@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="添加书籍 - BookEcho">添加书籍 - BookEcho</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/i18n.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#fcf9f0",
+                      "outline-variant": "#d0c4be",
+                      "secondary-fixed": "#e1e6c1",
+                      "secondary": "#5c6144",
+                      "surface": "#fcf9f0",
+                      "on-secondary-fixed": "#191d07",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#c5caa6",
+                      "on-surface": "#1c1c17",
+                      "tertiary": "#000000",
+                      "surface-container-highest": "#e5e2da",
+                      "on-primary-fixed": "#1e1b19",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#ebe8df",
+                      "on-secondary-fixed-variant": "#44492e",
+                      "inverse-surface": "#31312b",
+                      "on-secondary-container": "#626749",
+                      "tertiary-container": "#2c1700",
+                      "surface-container-low": "#f6f3ea",
+                      "tertiary-fixed": "#ffdcbc",
+                      "surface-variant": "#e5e2da",
+                      "inverse-on-surface": "#f4f1e8",
+                      "primary-fixed": "#e9e1dd",
+                      "secondary-container": "#e1e6c1",
+                      "outline": "#7e7570",
+                      "primary": "#000000",
+                      "surface-bright": "#fcf9f0",
+                      "on-primary-fixed-variant": "#4a4643",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#f1eee5",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#b17837",
+                      "on-surface-variant": "#4d4540",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "on-primary-container": "#888380",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#625d5b",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#dddad1",
+                      "on-background": "#1c1c17",
+                      "primary-container": "#1e1b19",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#fcb971",
+                      "inverse-primary": "#ccc5c2",
+                      "primary-fixed-dim": "#ccc5c2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "headline-xl": [
+                              "Libre Caslon Text"
+                      ],
+                      "headline-lg": [
+                              "Libre Caslon Text"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "Libre Caslon Text"
+                      ],
+                      "label-sm": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #fcf9f0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Torn Paper Edge Clip Paths */
+        .torn-edge-top {
+            clip-path: polygon(0% 2%, 5% 0%, 15% 3%, 25% 1%, 35% 4%, 50% 0%, 65% 3%, 75% 1%, 85% 4%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .torn-edge-bottom {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 95% 100%, 85% 97%, 75% 99%, 65% 96%, 50% 100%, 35% 96%, 25% 99%, 15% 97%, 5% 100%, 0% 98%);
+        }
+        .torn-edge-all {
+            clip-path: polygon(2% 2%, 5% 0%, 15% 3%, 25% 1%, 35% 4%, 50% 0%, 65% 3%, 75% 1%, 85% 4%, 98% 2%, 100% 15%, 97% 25%, 99% 35%, 96% 50%, 100% 65%, 97% 75%, 99% 85%, 98% 98%, 85% 96%, 75% 99%, 65% 96%, 50% 100%, 35% 96%, 25% 99%, 15% 97%, 5% 100%, 2% 98%, 0% 85%, 3% 75%, 1% 65%, 4% 50%, 0% 35%, 3% 25%, 0% 15%);
+        }
+
+        /* Iridescent AI Border */
+        .ai-border {
+            position: relative;
+        }
+        .ai-border::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ffdcbc, #c5caa6, #e9e1dd, #ffdcbc);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: inherit;
+            animation: pulse-border 8s ease infinite;
+            clip-path: inherit;
+        }
+        @keyframes pulse-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hand-drawn inputs */
+        .hand-drawn-input {
+            border: none;
+            border-bottom: 2px solid #7e7570;
+            background: transparent;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        .hand-drawn-input:focus {
+            outline: none;
+            border-bottom: 3px solid #1e1b19;
+            box-shadow: none;
+            transform: rotate(-0.5deg);
+        }
+        
+        /* Watercolor Button */
+        .watercolor-btn {
+            background: radial-gradient(circle at center, rgba(225,230,193,0.8) 0%, rgba(225,230,193,0) 70%);
+            border: 1px solid #7e7570;
+            border-radius: 4px 12px 4px 8px;
+            transition: all 0.3s;
+        }
+        .watercolor-btn:hover {
+            background: radial-gradient(circle at center, rgba(225,230,193,1) 0%, rgba(225,230,193,0) 80%);
+            transform: scale(1.02) rotate(1deg);
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex items-center justify-center p-gutter md:p-margin-desktop overflow-x-hidden">
+<!-- Main Modal Container -->
+<main class="w-full max-w-[800px] bg-surface-container-low shadow-[0_20px_40px_rgba(45,42,36,0.15)] torn-edge-all relative p-8 md:p-12 rotate-[-0.5deg]">
+<!-- Header -->
+<header class="flex justify-between items-start mb-10 border-b-2 border-outline-variant pb-4 relative">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight" data-i18n="添加书籍">添加书籍</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2" data-i18n="将新的篇章收入你的阅历之中。">将新的篇章收入你的阅历之中。</p>
+</div>
+<button aria-label="Close" class="text-on-surface-variant hover:text-primary transition-colors hover:rotate-12 transform" onclick="window.location.href='index.html'">
+<span class="material-symbols-outlined" style="font-size: 32px;">close</span>
+</button>
+<!-- Decorative scribble -->
+<div class="absolute bottom-[-10px] left-0 w-full h-[10px] opacity-30" style="background-image: url('data:image/svg+xml,%3Csvg width=\'100%25\' height=\'100%25\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M0 5 Q 50 10 100 5 T 200 5\' stroke=\'black\' fill=\'none\' stroke-width=\'1\'/%3E%3C/svg%3E');"></div>
+</header>
+<!-- Folder Tabs -->
+<nav aria-label="Book Addition Methods" class="flex gap-4 mb-8 border-b border-outline-variant relative z-10">
+<!-- Inactive Tab -->
+<button class="px-4 py-2 font-headline-md text-headline-md text-on-surface-variant bg-surface-container-high torn-edge-top rounded-t-lg -mb-[1px] hover:-translate-y-1 transition-transform rotate-1" onclick="switchTab('search')">
+<span data-i18n="网络检索">网络检索</span>
+            </button>
+<!-- Active Tab (AI Generate) -->
+<button class="px-6 py-2 font-headline-md text-headline-md text-primary bg-secondary-fixed torn-edge-top rounded-t-lg border-b-0 -mb-[1px] relative z-20 shadow-[0_-4px_10px_rgba(45,42,36,0.05)] -rotate-1" onclick="switchTab('ai')">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span data-i18n="AI 生成">AI 生成</span>
+                </span>
+</button>
+<!-- Inactive Tab -->
+<button class="px-4 py-2 font-headline-md text-headline-md text-on-surface-variant bg-surface-container-high torn-edge-top rounded-t-lg -mb-[1px] hover:-translate-y-1 transition-transform rotate-2" onclick="switchTab('upload')">
+<span data-i18n="本地上传">本地上传</span>
+            </button>
+</nav>
+<!-- Content Area: AI Generate Tab -->
+<section class="space-y-8 animate-[fadeIn_0.5s_ease-out]" id="tab-ai">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Left Column: Form -->
+<div class="space-y-6">
+<div class="space-y-2 relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant italic" for="book-title">书名 (Book Title)</label>
+<input class="w-full hand-drawn-input font-body-lg text-body-lg text-primary py-2 px-1" id="book-title" placeholder="例如：月亮与六便士" type="text"/>
+</div>
+<div class="space-y-2 relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant italic" for="book-author">作者 (Author)</label>
+<input class="w-full hand-drawn-input font-body-lg text-body-lg text-primary py-2 px-1" id="book-author" placeholder="例如：毛姆" type="text"/>
+</div>
+<!-- AI Style Selectors -->
+<div class="space-y-3 pt-4 border-t border-dashed border-outline-variant">
+<label class="block font-label-sm text-label-sm text-on-surface-variant">封面艺术风格 (Cover Art Style)</label>
+<div class="flex flex-wrap gap-3">
+<button class="watercolor-btn px-4 py-2 font-body-md text-body-md text-on-secondary-container">水墨画 (Ink Wash)</button>
+<button class="watercolor-btn px-4 py-2 font-body-md text-body-md text-on-secondary-container bg-surface-variant">赛博朋克 (Cyberpunk)</button>
+<button class="watercolor-btn px-4 py-2 font-body-md text-body-md text-on-secondary-container">极简主义 (Minimalist)</button>
+<button class="watercolor-btn px-4 py-2 font-body-md text-body-md text-on-secondary-container">浮世绘 (Ukiyo-e)</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Cover Preview -->
+<div class="flex flex-col items-center justify-center bg-surface p-6 torn-edge-all border border-outline-variant shadow-[0_4px_15px_rgba(45,42,36,0.05)] rotate-1 relative group min-h-[300px]">
+<!-- Empty State / Generation Area -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+<span class="material-symbols-outlined text-outline text-[48px] mb-4 opacity-50">imagesmode</span>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="等待灵感注入...">等待灵感注入...</p>
+</div>
+<!-- Generate Button (Iridescent) -->
+<button class="mt-auto relative z-10 ai-border bg-surface-container-lowest px-8 py-4 flex items-center justify-center gap-3 torn-edge-all shadow-[0_8px_20px_rgba(45,42,36,0.1)] hover:scale-105 transition-transform duration-300 w-full group-hover:-rotate-1">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-headline-md text-headline-md text-primary tracking-wide" data-i18n="生成封面">生成封面</span>
+</button>
+</div>
+</div>
+<!-- Global Actions -->
+<div class="flex justify-end gap-4 pt-8 mt-8 border-t-2 border-outline-variant relative">
+<button class="px-6 py-3 font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors underline decoration-outline-variant decoration-2 underline-offset-4" onclick="window.location.href='index.html'" data-i18n="取消">
+                    取消
+                </button>
+<button class="px-8 py-3 bg-tertiary text-on-tertiary font-headline-md text-headline-md torn-edge-all shadow-[0_4px_10px_rgba(0,0,0,0.2)] hover:bg-on-surface transition-colors rotate-[-1deg]" onclick="window.location.href='index.html'">
+                    <span data-i18n="添加至书架">添加至书架</span>
+                </button>
+</div>
+</section>
+</main>
+<script>
+        // Simple tab switching logic for demonstration (only visual changes)
+        function switchTab(tabId) {
+            console.log("Switching to tab: " + tabId);
+            // In a real app, this would hide/show content sections and update active tab styling.
+        }
+    </script>
+</body></html>

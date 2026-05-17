@@ -1,0 +1,4 @@
+node_modules/
+bookecho.db
+.DS_Store
+*.log

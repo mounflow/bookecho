@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="BookEcho - Reading Chronicles">BookEcho - Reading Chronicles</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dddad1",
+                        "surface-container-highest": "#e5e2da",
+                        "surface-container-high": "#ebe8df",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-surface-variant": "#4d4540",
+                        "on-primary-fixed": "#1e1b19",
+                        "tertiary": "#000000",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f0",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "primary-fixed-dim": "#ccc5c2",
+                        "secondary-container": "#e1e6c1",
+                        "background": "#fcf9f0",
+                        "primary": "#000000",
+                        "on-secondary-container": "#626749",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#1e1b19",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#2c1700",
+                        "secondary-fixed": "#e1e6c1",
+                        "on-secondary-fixed": "#191d07",
+                        "on-background": "#1c1c17",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f1eee5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#4a4643",
+                        "secondary": "#5c6144",
+                        "surface-container-low": "#f6f3ea",
+                        "inverse-surface": "#31312b",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e9e1dd",
+                        "inverse-primary": "#ccc5c2",
+                        "on-primary-container": "#888380",
+                        "surface-tint": "#625d5b",
+                        "surface-variant": "#e5e2da",
+                        "tertiary-fixed-dim": "#fcb971",
+                        "on-surface": "#1c1c17",
+                        "inverse-on-surface": "#f4f1e8",
+                        "outline-variant": "#d0c4be",
+                        "on-secondary-fixed-variant": "#44492e",
+                        "surface-bright": "#fcf9f0",
+                        "outline": "#7e7570",
+                        "secondary-fixed-dim": "#c5caa6",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdcbc",
+                        "on-tertiary-container": "#b17837"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Libre Caslon Text"],
+                        "headline-xl": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f0;
+            /* Subtle paper texture */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        
+        /* Torn edge clip paths */
+        .torn-edge-1 {
+            clip-path: polygon(0% 2%, 5% 0%, 15% 3%, 25% 1%, 35% 4%, 50% 0%, 65% 2%, 75% 0%, 85% 3%, 100% 1%, 100% 98%, 85% 100%, 75% 97%, 65% 100%, 50% 98%, 35% 100%, 25% 97%, 15% 100%, 5% 98%, 0% 100%);
+        }
+        .torn-edge-2 {
+            clip-path: polygon(0% 1%, 8% 3%, 18% 0%, 28% 4%, 38% 1%, 48% 3%, 58% 0%, 68% 4%, 78% 1%, 88% 3%, 100% 0%, 100% 99%, 88% 97%, 78% 100%, 68% 96%, 58% 100%, 48% 97%, 38% 100%, 28% 96%, 18% 100%, 8% 97%, 0% 100%);
+        }
+        .torn-edge-3 {
+            clip-path: polygon(0% 4%, 10% 0%, 20% 5%, 30% 1%, 40% 4%, 50% 0%, 60% 5%, 70% 1%, 80% 4%, 90% 0%, 100% 3%, 100% 96%, 90% 100%, 80% 95%, 70% 99%, 60% 96%, 50% 100%, 40% 96%, 30% 99%, 20% 95%, 10% 100%, 0% 97%);
+        }
+
+        .sketch-border {
+            border: 2px solid #7e7570;
+            border-radius: 2px 255px 3px 25px / 255px 5px 225px 3px;
+        }
+
+        .sketch-border-dashed {
+            border-left: 2px dashed #7e7570;
+        }
+
+        .paper-shadow {
+            box-shadow: 0 10px 30px rgba(45,42,36,0.08), 0 1px 3px rgba(45,42,36,0.05);
+        }
+
+        /* Hand-drawn underline effect */
+        .drawn-underline {
+            position: relative;
+        }
+        .drawn-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #e1e6c1; /* secondary-container */
+            border-radius: 50%;
+            transform: rotate(-1deg);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- Top Navigation (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile py-4 bg-background border-b border-outline-variant/30 shadow-[0_4px_12px_rgba(45,42,36,0.1)] z-50 relative">
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">BookEcho</h1>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer">menu</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer">account_circle</span>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-full py-8 space-y-6 fixed left-0 top-0 w-[280px] z-40 bg-surface-container-low border-r-[3px] border-outline-variant [clip-path:polygon(0%_0%,100%_0%,96%_5%,100%_12%,95%_20%,100%_28%,97%_35%,100%_45%,94%_55%,100%_65%,96%_75%,100%_85%,94%_92%,100%_100%,0%_100%)] shadow-[10px_0_30px_rgba(45,42,36,0.08)]">
+<div class="px-6 mb-8 flex flex-col items-center text-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest border-2 border-outline-variant mb-4 overflow-hidden -rotate-2 sketch-border">
+<img alt="User Journal Portrait" class="w-full h-full object-cover grayscale" data-alt="A sophisticated black and white portrait of a person reading, mimicking a hand-drawn charcoal sketch on textured cream paper. The lighting is soft and natural, casting gentle shadows that enhance the tactile, artisanal quality of the image. The mood is contemplative and intellectual, fitting perfectly within a light mode, wabi-sabi inspired digital journal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzTcNe9Op0Yo4Q7dnfYLsM06dSV8va0vNq5T5CoLXvdB-80njgelAFB7iJTBBjxe0pSCMAOvrsdRPCeJghBiK5GxM6PNIwDAaG9z1cwB43Rz-ciDFyG_wUMgPqqMRR-wc_IgZ635E-QfCXAe8jXKopPvhCBOgpVpFzbb0qKU5mVGeH4aneKCjNnxtfePTeWDQdYGAMNM2e3hgNww5VUdQLk-jKsPGcwNUK7fPbk88lHECmwqnfTe7_lIhL8AeyPVszxn-bI5QRxA"/>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-tertiary">BookEcho</h2>
+<p class="font-body-md text-body-md text-on-surface-variant italic">The Ritual of Reading</p>
+</div>
+<ul class="flex-1 flex flex-col gap-2 mt-8">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest font-body-md text-body-md" href="index.html">
+<span class="material-symbols-outlined">book_2</span>
+<span class="font-body-md text-body-md">Library</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest font-body-md text-body-md" href="notebook.html">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-body-md text-body-md">Notebook</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest font-body-md text-body-md" href="rituals.html">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-body-md text-body-md">Rituals</span>
+                </a>
+</li>
+<li>
+<!-- ACTIVE NAV ITEM -->
+<a class="flex items-center gap-4 bg-secondary-fixed text-on-secondary-fixed rounded-full px-6 py-3 -rotate-1 font-body-md text-body-md scale-95 transition-all" href="chronicles.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span class="font-body-md text-body-md">Chronicles</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest font-body-md text-body-md" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+                </a>
+</li>
+</ul>
+<div class="px-4 mt-4">
+<button class="w-full bg-tertiary text-on-tertiary font-body-md text-body-md py-3 rounded text-center hover:bg-on-surface-variant transition-colors mb-4 transform -rotate-1 sketch-border" onclick="window.location.href='add-book.html'">
+                New Entry
+            </button>
+</div>
+<div class="mt-auto border-t border-outline-variant/30 pt-4 px-6 flex justify-around">
+<a class="text-on-surface-variant hover:text-primary flex flex-col items-center text-xs" href="settings.html">
+<span class="material-symbols-outlined mb-1">help_outline</span> Help
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex flex-col items-center text-xs" href="settings.html">
+<span class="material-symbols-outlined mb-1">lock</span> Privacy
+            </a>
+</div>
+</nav>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-margin-mobile pb-6 pt-8 bg-surface dark:bg-surface rounded-t-xl bg-background border-t border-outline-variant/40 [clip-path:polygon(0%_15%,5%_0%,15%_10%,25%_2%,35%_12%,50%_0%,65%_10%,75%_3%,85%_12%,100%_0%,100%_100%,0%_100%)] shadow-[0_-8px_20px_rgba(45,42,36,0.12)] z-50">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 font-label-sm text-label-sm hover:scale-105 transition-transform" href="index.html">
+<span class="material-symbols-outlined mb-1">shelves</span>
+<span class="font-label-sm text-label-sm">Shelves</span>
+        </a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 font-label-sm text-label-sm hover:scale-105 transition-transform" href="notebook.html">
+<span class="material-symbols-outlined mb-1">ink_highlighter</span>
+<span class="font-label-sm text-label-sm">Inkwell</span>
+        </a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 font-label-sm text-label-sm hover:scale-105 transition-transform" href="notebook.html">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Muse</span>
+        </a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 font-label-sm text-label-sm hover:scale-105 transition-transform" href="settings.html">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+        </a>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] p-margin-mobile md:p-margin-desktop max-w-[1200px] mx-auto w-full pb-32">
+<!-- Header -->
+<header class="mb-12 mt-4 md:mt-0 relative">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2 drawn-underline inline-block">Reading Chronicles</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic mt-4 max-w-2xl">Tracing the contours of your intellectual journey, one page at a time.</p>
+<!-- Hand-drawn decoration -->
+<div class="absolute -top-4 -right-8 opacity-20 pointer-events-none hidden md:block">
+<svg fill="none" height="120" stroke="currentColor" stroke-width="1.5" viewbox="0 0 100 100" width="120">
+<path d="M10,50 C30,20 70,80 90,50"></path>
+<path d="M50,10 C20,30 80,70 50,90"></path>
+<circle cx="50" cy="50" r="40" stroke-dasharray="4 6"></circle>
+</svg>
+</div>
+</header>
+<!-- Stats Section (Hand-drawn cards) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+<div class="bg-surface-container-lowest p-6 torn-edge-1 paper-shadow rotate-1 flex flex-col items-center text-center sketch-border">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">menu_book</span>
+<span class="font-headline-lg text-headline-lg text-primary">42</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Books Devoured</span>
+</div>
+<div class="bg-secondary-container/30 p-6 torn-edge-2 paper-shadow -rotate-1 flex flex-col items-center text-center sketch-border">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">hourglass_top</span>
+<span class="font-headline-lg text-headline-lg text-primary">315</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Hours Immersed</span>
+</div>
+<div class="bg-surface-container-highest p-6 torn-edge-3 paper-shadow rotate-[1.5deg] flex flex-col items-center text-center sketch-border">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">auto_awesome</span>
+<span class="font-headline-lg text-headline-lg text-primary">12k</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Pages Turned</span>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="relative ml-4 md:ml-12 pl-8 sketch-border-dashed pb-12">
+<!-- Month Divider -->
+<div class="relative -left-12 mb-10 flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center border border-outline shadow-sm z-10">
+<div class="w-2 h-2 bg-on-secondary-container rounded-full"></div>
+</div>
+<h2 class="font-headline-md text-headline-md text-tertiary-container italic">October</h2>
+</div>
+<!-- Timeline Item 1: Polaroid Card -->
+<article class="mb-16 relative">
+<div class="absolute -left-[45px] top-6 w-6 h-px bg-outline-variant"></div>
+<div class="bg-surface-container-lowest p-4 pb-12 torn-edge-2 paper-shadow inline-block max-w-[340px] -rotate-1 sketch-border relative group cursor-pointer transition-transform hover:-translate-y-1">
+<!-- Pin decoration -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-error/80 rounded-full shadow-sm z-10"></div>
+<div class="bg-surface-container-high w-full aspect-[3/4] mb-4 overflow-hidden border border-outline/30 relative">
+<img alt="Book Cover Sketch" class="w-full h-full object-cover grayscale opacity-80 mix-blend-multiply" data-alt="A hand-drawn sketch style illustration of a classic book cover resting on a textured cream parchment background. The image has torn, irregular edges and uses varying line weights to mimic physical ink and charcoal. Soft, warm low-opacity shadows create a sense of tactile depth, conveying a wabi-sabi, artisanal light mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3QtisqQHbzAYPh414WfXLRQ7gFzLk1pO8Ni1fgSQluUElcWQ9SrccVnAtcqdYIUATdEKnFqoWtB4oGxfM0JpPWFD7ZMvRVz8dQSnB-66u5nTTlWHSh0olV4F9mwaqyksG3vrbKJStewq_h1kgMRPG31pllKdNM3Cq3xBJTEnrIE8lEM_z4hCBqlPSoR0mzwdgG7gXW7wmwXuCsiELf-IZBlhd6rWSdLusPZje9hf7_s9u8H2uRVpscKnbKUqkKEd_Ll7gqJdWEA"/>
+<div class="absolute inset-0 bg-surface-dim/20 mix-blend-overlay"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary leading-tight mb-1">The Poetics of Space</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic">Gaston Bachelard</p>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<span class="font-label-sm text-label-sm text-outline">Oct 12 - Oct 28</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-outline">star</span>
+</div>
+</div>
+</div>
+<!-- Scrap note attached to the polaroid -->
+<div class="absolute top-1/2 left-[300px] md:left-[360px] bg-secondary-container/40 p-4 w-[200px] md:w-[250px] torn-edge-1 rotate-[3deg] paper-shadow hidden sm:block sketch-border">
+<p class="font-body-md text-body-md text-on-secondary-container">"A house that has been experienced is not an inert box..."</p>
+</div>
+</article>
+<!-- Timeline Item 2: Text Scrap -->
+<article class="mb-16 relative">
+<div class="absolute -left-[45px] top-6 w-6 h-px bg-outline-variant"></div>
+<div class="bg-surface-container-high p-6 torn-edge-3 paper-shadow max-w-[500px] rotate-[1deg] sketch-border">
+<div class="flex items-start gap-4 mb-4">
+<span class="material-symbols-outlined text-outline mt-1">format_quote</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Milestone Reached</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Completed the 'Modernist Classics' reading ritual. 5 books over 3 months.</p>
+</div>
+</div>
+<div class="flex gap-2 flex-wrap mt-4">
+<span class="px-3 py-1 bg-surface-dim text-on-surface-variant font-label-sm text-label-sm rounded-sm sketch-border -rotate-1">#VirginiaWoolf</span>
+<span class="px-3 py-1 bg-surface-dim text-on-surface-variant font-label-sm text-label-sm rounded-sm sketch-border rotate-1">#JamesJoyce</span>
+</div>
+</div>
+</article>
+<!-- Month Divider -->
+<div class="relative -left-12 mb-10 mt-20 flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-dim flex items-center justify-center border border-outline shadow-sm z-10">
+<div class="w-2 h-2 bg-outline rounded-full"></div>
+</div>
+<h2 class="font-headline-md text-headline-md text-tertiary-container italic opacity-70">September</h2>
+</div>
+<!-- Timeline Item 3: Wide Scrap -->
+<article class="mb-8 relative">
+<div class="absolute -left-[45px] top-6 w-6 h-px bg-outline-variant"></div>
+<div class="bg-surface-container-lowest p-6 md:p-8 torn-edge-1 paper-shadow w-full max-w-[700px] -rotate-[0.5deg] sketch-border flex flex-col md:flex-row gap-6 items-center">
+<div class="w-[120px] shrink-0 border border-outline p-1 bg-surface-container-highest -rotate-2">
+<img alt="Small book sketch" class="w-full h-auto grayscale" data-alt="A small, stylized sketch of a vintage book lying flat on a distressed wooden table. The rendering uses thick, irregular pencil strokes and light washes of sepia tone against a cream background. It embodies a tactile, wabi-sabi design philosophy, looking like a marginalia doodle pulled from an old reading journal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIdBXzMPLbwU3q_2be9kh_pj2VBYiAldqLNmAYPauQJWTSEz0ne0UiSdmXaWApZXhaWH03IrfJoWvsl0WPoRINbJp5V7EMqREVLI43Tpmt8yy4sYHy5a0pzNhxNnyIJ_XxeLHMwZXlJ7gDCjeul5nDMeIH97L0Mx2a9sTUDUvqh1aTyvSLpW6_fnaMgFqiR60-xAU90EFxC45WETL35_yyW6dDgHQTP5FbzIOm4RNqYRY-UVleP57fF4lmeSK--qmZCmR2KC1k-w"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Invisible Cities</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-4">Italo Calvino</p>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                            A mesmerizing exploration of memory, desire, and signs. The architecture of his prose feels like walking through the very cities he describes.
+                        </p>
+<!-- Highlight effect -->
+<div class="h-3 w-1/2 bg-secondary-container/50 absolute bottom-[25px] left-[150px] -z-0 -rotate-1 hidden md:block"></div>
+</div>
+</div>
+</article>
+<!-- End of timeline fade -->
+<div class="relative -left-12 mt-16 flex flex-col items-center gap-2">
+<div class="w-1 h-1 bg-outline rounded-full"></div>
+<div class="w-1 h-1 bg-outline rounded-full opacity-70"></div>
+<div class="w-1 h-1 bg-outline rounded-full opacity-40"></div>
+<div class="w-1 h-1 bg-outline rounded-full opacity-20"></div>
+</div>
+</section>
+<script>
+document.addEventListener('turbo:load', function() {
+  API.getChronicles().then(function(items) {
+    var stat = document.querySelectorAll('section.grid.grid-cols-1.md\\:grid-cols-3 .font-headline-lg');
+    if (stat.length >= 3) stat[0].textContent = items.length || 0;
+  }).catch(function(){});
+});
+</script>
+</main>
+</body></html>

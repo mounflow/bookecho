@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="Settings - BookEcho">Settings - BookEcho</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/i18n.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dddad1",
+                    "surface-container-highest": "#e5e2da",
+                    "surface-container-high": "#ebe8df",
+                    "on-tertiary-fixed": "#2c1700",
+                    "on-surface-variant": "#4d4540",
+                    "on-primary-fixed": "#1e1b19",
+                    "tertiary": "#000000",
+                    "error-container": "#ffdad6",
+                    "surface": "#fcf9f0",
+                    "on-tertiary-fixed-variant": "#683d00",
+                    "primary-fixed-dim": "#ccc5c2",
+                    "secondary-container": "#e1e6c1",
+                    "background": "#fcf9f0",
+                    "primary": "#000000",
+                    "on-secondary-container": "#626749",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#1e1b19",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#2c1700",
+                    "secondary-fixed": "#e1e6c1",
+                    "on-secondary-fixed": "#191d07",
+                    "on-background": "#1c1c17",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#f1eee5",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#4a4643",
+                    "secondary": "#5c6144",
+                    "surface-container-low": "#f6f3ea",
+                    "inverse-surface": "#31312b",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#e9e1dd",
+                    "inverse-primary": "#ccc5c2",
+                    "on-primary-container": "#888380",
+                    "surface-tint": "#625d5b",
+                    "surface-variant": "#e5e2da",
+                    "tertiary-fixed-dim": "#fcb971",
+                    "on-surface": "#1c1c17",
+                    "inverse-on-surface": "#f4f1e8",
+                    "outline-variant": "#d0c4be",
+                    "on-secondary-fixed-variant": "#44492e",
+                    "surface-bright": "#fcf9f0",
+                    "outline": "#7e7570",
+                    "secondary-fixed-dim": "#c5caa6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdcbc",
+                    "on-tertiary-container": "#b17837"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Libre Caslon Text"],
+                    "headline-xl": ["Libre Caslon Text"],
+                    "headline-md": ["Libre Caslon Text"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Wabi-Sabi Torn Edge Utilities */
+        .torn-edge-1 {
+            clip-path: polygon(1% 2%, 98% 1%, 99% 97%, 2% 99%, 0% 50%);
+        }
+        .torn-edge-2 {
+            clip-path: polygon(0% 1%, 100% 0%, 98% 99%, 1% 100%, 3% 45%);
+        }
+        .torn-edge-3 {
+            clip-path: polygon(2% 0%, 99% 2%, 100% 100%, 0% 98%, 1% 60%);
+        }
+        
+        /* Sketched borders */
+        .sketch-border {
+            border: 1px solid theme('colors.outline');
+            border-radius: 2px 255px 3px 25px / 255px 5px 225px 3px;
+        }
+        .sketch-border-heavy {
+            border: 2px solid theme('colors.primary');
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        }
+
+        /* Iridescent AI Ink */
+        .ai-ink-border {
+            position: relative;
+        }
+        .ai-ink-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #e1e6c1, #c5caa6, #d0c4be, #fcb971);
+            background-size: 200% 200%;
+            animation: inkPulse 4s ease infinite;
+            z-index: -1;
+            border-radius: inherit;
+        }
+        @keyframes inkPulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Subtle ambient shadow */
+        .ambient-shadow {
+            box-shadow: 0 10px 30px -5px rgba(45, 42, 36, 0.1);
+        }
+
+        /* Custom Hand-drawn Range Slider */
+        input[type=range].sketch-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range].sketch-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 8px;
+            background: theme('colors.primary');
+            border-radius: 2px;
+            cursor: pointer;
+            margin-top: -6px;
+            transform: rotate(3deg);
+        }
+        input[type=range].sketch-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            cursor: pointer;
+            background: theme('colors.outline');
+            border-bottom: 1px solid theme('colors.surface-dim');
+        }
+        
+        /* Custom Checkbox / Toggle */
+        .sketch-toggle:checked + div {
+            background-color: theme('colors.secondary-container');
+        }
+        .sketch-toggle:checked + div > div {
+            transform: translateX(100%);
+            border-color: theme('colors.on-secondary-container');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-secondary-container selection:text-on-secondary-container flex flex-col md:flex-row">
+<!-- SideNav (Desktop) -->
+<nav class="hidden md:flex flex-col h-full py-8 space-y-6 fixed left-0 top-0 w-[280px] z-40 bg-surface-container-low border-r-[3px] border-outline-variant [clip-path:polygon(0%_0%,100%_0%,96%_5%,100%_12%,95%_20%,100%_28%,97%_35%,100%_45%,94%_55%,100%_65%,96%_75%,100%_85%,94%_92%,100%_100%,0%_100%)] shadow-[10px_0_30px_rgba(45,42,36,0.08)]">
+<div class="px-8 mb-8 text-center">
+<div class="w-20 h-20 mx-auto mb-4 sketch-border rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Journal Portrait" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClVgFYCDqZbH6miasO27qbrHKRgXK6BH4Zg8Kl90PTc76WO26reJUPjUQTrxrbmmteCgNgpJE6XL-euUgUgMWJ5unfCy-xtyFfqQYl1IvrXWaOA5YF30DLIF0mxE9MbtSkTfqfEGJVBvWkDDcYqFiAJFXinaWSnc_ePBvmhPi477jEmGZ03BrXtFblT6ISPveNv8g9VpIpeeIQWVI27b_dZU8G-eqlMRG5aGO0w5-VaXb9p0TDVHU3XYSuC4XCjF-fc_i5j29hbQ"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-tertiary mb-1">BookEcho</h1>
+<p class="font-body-md text-body-md text-on-surface-variant italic">The Ritual of Reading</p>
+</div>
+<ul class="flex-1 space-y-2 mt-4">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 hover:text-primary hover:bg-surface-container-highest transition-all" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">book_2</span>
+<span class="font-body-md text-body-md">Library</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 hover:text-primary hover:bg-surface-container-highest transition-all" href="notebook.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-body-md text-body-md">Notebook</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 hover:text-primary hover:bg-surface-container-highest transition-all" href="rituals.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_stories</span>
+<span class="font-body-md text-body-md">Rituals</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 hover:text-primary hover:bg-surface-container-highest transition-all" href="chronicles.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history_edu</span>
+<span class="font-body-md text-body-md">Chronicles</span>
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-4 bg-secondary-fixed text-on-secondary-fixed rounded-full px-6 py-3 -rotate-1 scale-95 transition-all" href="settings.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+                </a>
+</li>
+</ul>
+<div class="mt-auto px-4">
+<ul class="space-y-1 sketch-border p-2 bg-surface rotate-1">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-2 hover:text-primary transition-colors text-sm" href="settings.html">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+<span class="font-label-sm text-label-sm">Help</span>
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant px-4 py-2 hover:text-primary transition-colors text-sm" href="settings.html">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">lock</span>
+<span class="font-label-sm text-label-sm">Privacy</span>
+                    </a>
+</li>
+</ul>
+<div class="flex justify-center pt-4 border-t border-outline-variant/30 mt-4">
+<button class="lang-toggle text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm cursor-pointer" onclick="window.i18n.toggle()">EN</button>
+</div>
+</div>
+</nav>
+<!-- TopNav (Mobile - Reduced for Settings context) -->
+<header class="md:hidden w-full top-0 bg-background border-b border-outline-variant/30 shadow-[0_4px_12px_rgba(45,42,36,0.1)] flex justify-between items-center px-margin-mobile py-4 sticky z-30">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">BookEcho</h1>
+<button class="text-primary p-2 sketch-border">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full md:ml-[280px] p-margin-mobile md:p-margin-desktop max-w-[1000px] mx-auto min-h-screen">
+<header class="mb-12 rotate-1">
+<h2 class="font-headline-xl text-headline-xl text-primary border-b-2 border-outline pb-2 inline-block sketch-border border-t-0 border-l-0 border-r-0">Settings</h2>
+<p class="text-on-surface-variant mt-4 font-body-lg italic">Configure your reading ritual.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+<!-- Left Column: Account & Profile -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Profile Card (Polaroid Style) -->
+<section class="bg-surface p-4 torn-edge-1 ambient-shadow sketch-border -rotate-1 relative">
+<div class="aspect-square bg-surface-dim sketch-border mb-4 relative overflow-hidden flex items-center justify-center">
+<img alt="User Avatar" class="object-cover w-full h-full opacity-90 sepia-[.3]" data-alt="A softly lit portrait of a person reading near a window, captured in a warm, sepia-toned vintage aesthetic. The texture resembles an old polaroid photo with slight grain, resting on a cream-colored parchment background. Hand-drawn sketch borders loosely frame the image, emphasizing a tactile, analog feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzSAV3rWEmtGg8cihlQ2bgu_Q_ma0nIlBXtFdsZjDw7-W_FWSprb2_s4EIp21aFuTdPK261s7jM9KU758Dv7DGHEkErECyK5zeK_5WA6aVnOTr_S33B8obukXkZ5eeIuWIExaqj6OailnuYJaYWZlXq_4RayZoMBDbHShTloQp-mK7fL1sxbKN90UKqjHaolTZPhKxngKXLikq8KzlUf1mxga6oeWva6uhB_j415PMv0hAkuvcRXS6_brir734al5x_fLwCJj_-g"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-tertiary/20 mix-blend-overlay pointer-events-none"></div>
+</div>
+<div class="text-center px-2 pb-6 pt-2">
+<h3 class="font-headline-md text-headline-md text-primary font-bold">E. Hemingway</h3>
+<p class="text-on-surface-variant text-sm mt-1">Reader since 2021</p>
+<button class="mt-6 text-sm text-secondary border-b border-secondary pb-1 hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined align-middle text-[16px] mr-1">edit</span> Update Portrait
+                        </button>
+</div>
+</section>
+<!-- Data Export -->
+<section class="bg-surface-container-lowest p-6 torn-edge-3 ambient-shadow rotate-1">
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">folder_open</span> Archive
+                    </h3>
+<p class="text-sm text-on-surface-variant mb-6">Securely download your entire reading history and journal entries as plain text.</p>
+<button class="w-full py-3 px-4 sketch-border hover:bg-surface-container transition-colors flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+                        Export Library
+                    </button>
+</section>
+</div>
+<!-- Right Column: Preferences -->
+<div class="lg:col-span-8 space-y-10">
+<!-- Display & Tactile Settings -->
+<section class="bg-surface p-8 torn-edge-2 ambient-shadow">
+<h3 class="font-headline-md text-headline-md text-primary mb-8 border-b border-outline pb-2 sketch-border border-t-0 border-l-0 border-r-0 inline-block">Tactile Preferences</h3>
+<div class="space-y-8">
+<!-- Slider 1 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-body-lg text-primary">Paper Texture Intensity</label>
+<span class="text-on-surface-variant text-sm italic">Medium</span>
+</div>
+<div class="px-2">
+<input class="sketch-slider" max="100" min="1" type="range" value="50"/>
+</div>
+<p class="text-sm text-outline mt-2">Adjusts the grain and rough edges visible on cards.</p>
+</div>
+<!-- Slider 2 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-body-lg text-primary">Parchment Darkness</label>
+<span class="text-on-surface-variant text-sm italic">Light Cream</span>
+</div>
+<div class="px-2">
+<input class="sketch-slider" max="100" min="1" type="range" value="20"/>
+</div>
+</div>
+<!-- Toggle -->
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/50">
+<div>
+<label class="font-body-lg text-primary block">Hand-drawn Typography</label>
+<p class="text-sm text-on-surface-variant mt-1">Force sketch-style fonts on all reading notes.</p>
+</div>
+<label class="flex items-center cursor-pointer relative">
+<input checked="" class="sr-only sketch-toggle" type="checkbox"/>
+<div class="w-14 h-8 bg-surface-container-highest sketch-border rounded-full transition-colors duration-300 relative">
+<div class="absolute left-1 top-1 w-6 h-6 bg-surface sketch-border rounded-full transition-transform duration-300"></div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Language Setting -->
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/50">
+<div>
+<label class="font-body-lg text-primary block">Language / 语言</label>
+<p class="text-sm text-on-surface-variant mt-1">Switch between Chinese and English interface.</p>
+</div>
+<button id="langSettingBtn" class="py-2 px-6 bg-secondary-container text-on-secondary-container sketch-border hover:bg-secondary-fixed-dim transition-colors font-label-sm text-label-sm lang-toggle" onclick="window.i18n.toggle()">EN</button>
+</div>
+</div>
+</section>
+<!-- AI Integrations -->
+<section class="bg-surface p-8 torn-edge-1 ambient-shadow relative overflow-hidden ai-ink-border rotate-[0.5deg]">
+<div class="absolute top-4 right-4 text-tertiary-fixed-dim opacity-50">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 relative z-10 flex items-center gap-2">
+                        AI Muse Integration
+                    </h3>
+<div class="space-y-6 relative z-10">
+<p class="text-on-surface-variant">Allow the AI Muse to analyze your journal entries to suggest new books and find connections in your reading history.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="py-3 px-6 bg-secondary-container text-on-secondary-container sketch-border hover:bg-secondary-fixed-dim transition-colors flex items-center justify-center gap-2 flex-1 rotate-1">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+                                Sync with AI Muse
+                            </button>
+<button class="py-3 px-6 sketch-border text-on-surface-variant hover:text-primary transition-colors flex-1 -rotate-1 bg-surface">
+                                Review Permissions
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- BottomNav (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface border-t border-outline-variant/40 [clip-path:polygon(0%_15%,5%_0%,15%_10%,25%_2%,35%_12%,50%_0%,65%_10%,75%_3%,85%_12%,100%_0%,100%_100%,0%_100%)] shadow-[0_-8px_20px_rgba(45,42,36,0.12)]">
+<div class="flex justify-around items-center px-margin-mobile pb-6 pt-8 text-label-sm font-label-sm">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="index.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">shelves</span>
+<span class="font-label-sm text-label-sm">Shelves</span>
+            </a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="notebook.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">ink_highlighter</span>
+<span class="font-label-sm text-label-sm">Inkwell</span>
+            </a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="notebook.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Muse</span>
+            </a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-3 -rotate-2 scale-110" href="settings.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+            </a>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="瓦尔登湖 - 书籍详情与AI总结 | BookEcho">瓦尔登湖 - 书籍详情与AI总结 | BookEcho</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#fcf9f0",
+                      "outline-variant": "#d0c4be",
+                      "secondary-fixed": "#e1e6c1",
+                      "secondary": "#5c6144",
+                      "surface": "#fcf9f0",
+                      "on-secondary-fixed": "#191d07",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#c5caa6",
+                      "on-surface": "#1c1c17",
+                      "tertiary": "#000000",
+                      "surface-container-highest": "#e5e2da",
+                      "on-primary-fixed": "#1e1b19",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#ebe8df",
+                      "on-secondary-fixed-variant": "#44492e",
+                      "inverse-surface": "#31312b",
+                      "on-secondary-container": "#626749",
+                      "tertiary-container": "#2c1700",
+                      "surface-container-low": "#f6f3ea",
+                      "tertiary-fixed": "#ffdcbc",
+                      "surface-variant": "#e5e2da",
+                      "inverse-on-surface": "#f4f1e8",
+                      "primary-fixed": "#e9e1dd",
+                      "secondary-container": "#e1e6c1",
+                      "outline": "#7e7570",
+                      "primary": "#000000",
+                      "surface-bright": "#fcf9f0",
+                      "on-primary-fixed-variant": "#4a4643",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#f1eee5",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#b17837",
+                      "on-surface-variant": "#4d4540",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "on-primary-container": "#888380",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#625d5b",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#dddad1",
+                      "on-background": "#1c1c17",
+                      "primary-container": "#1e1b19",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#fcb971",
+                      "inverse-primary": "#ccc5c2",
+                      "primary-fixed-dim": "#ccc5c2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "4px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Manrope", "sans-serif"
+                      ],
+                      "headline-xl": [
+                              "Libre Caslon Text", "serif"
+                      ],
+                      "headline-lg": [
+                              "Libre Caslon Text", "serif"
+                      ],
+                      "body-lg": [
+                              "Manrope", "sans-serif"
+                      ],
+                      "headline-md": [
+                              "Libre Caslon Text", "serif"
+                      ],
+                      "label-sm": [
+                              "Manrope", "sans-serif"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            background-color: #fcf9f0;
+        }
+        
+        .torn-edge-top {
+            clip-path: polygon(0% 2%, 5% 0%, 10% 3%, 15% 1%, 20% 4%, 25% 0%, 30% 3%, 35% 1%, 40% 4%, 45% 0%, 50% 2%, 55% 0%, 60% 4%, 65% 1%, 70% 3%, 75% 0%, 80% 4%, 85% 1%, 90% 3%, 95% 0%, 100% 2%, 100% 100%, 0% 100%);
+        }
+        
+        .torn-edge-bottom {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 95% 100%, 90% 97%, 85% 99%, 80% 96%, 75% 100%, 70% 97%, 65% 99%, 60% 96%, 55% 100%, 50% 98%, 45% 100%, 40% 96%, 35% 99%, 30% 97%, 25% 100%, 20% 96%, 15% 99%, 10% 97%, 5% 100%, 0% 98%);
+        }
+
+        .torn-edge-both {
+            clip-path: polygon(0% 2%, 5% 0%, 10% 3%, 15% 1%, 20% 4%, 25% 0%, 30% 3%, 35% 1%, 40% 4%, 45% 0%, 50% 2%, 55% 0%, 60% 4%, 65% 1%, 70% 3%, 75% 0%, 80% 4%, 85% 1%, 90% 3%, 95% 0%, 100% 2%, 100% 98%, 95% 100%, 90% 97%, 85% 99%, 80% 96%, 75% 100%, 70% 97%, 65% 99%, 60% 96%, 55% 100%, 50% 98%, 45% 100%, 40% 96%, 35% 99%, 30% 97%, 25% 100%, 20% 96%, 15% 99%, 10% 97%, 5% 100%, 0% 98%);
+        }
+
+        .hand-drawn-border {
+            border: 2px solid #7e7570;
+            border-radius: 2px 255px 3px 25px / 255px 5px 225px 3px;
+        }
+
+        .ruled-lines {
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #d0c4be 31px, #d0c4be 32px);
+            background-position: 0 1.2rem;
+        }
+
+        .iridescent-wash {
+            background: linear-gradient(135deg, rgba(225, 230, 193, 0.4) 0%, rgba(246, 243, 234, 0.8) 50%, rgba(255, 220, 188, 0.4) 100%);
+            position: relative;
+        }
+        
+        .iridescent-wash::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ai-shimmer-border {
+            position: relative;
+        }
+        
+        .ai-shimmer-border::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #e1e6c1, #d0c4be, #ffdcbc, #e1e6c1);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: shimmer 8s ease infinite;
+            border-radius: inherit;
+            opacity: 0.7;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .watercolor-button {
+            position: relative;
+            background: none;
+            z-index: 1;
+        }
+        
+        .watercolor-button::before {
+            content: '';
+            position: absolute;
+            top: 2px; left: -4px; right: 2px; bottom: -2px;
+            background-color: #e1e6c1;
+            z-index: -1;
+            border-radius: 4px 12px 6px 14px;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+        }
+        
+        .watercolor-button:hover::before {
+            transform: scale(1.05) rotate(1deg);
+            opacity: 1;
+        }
+
+        .shadow-paper {
+            box-shadow: 0 4px 20px rgba(45, 42, 36, 0.08), 0 2px 8px rgba(45, 42, 36, 0.04);
+        }
+        
+        .shadow-paper-hover:hover {
+            box-shadow: 0 8px 30px rgba(45, 42, 36, 0.12), 0 4px 12px rgba(45, 42, 36, 0.06);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar (Suppressed as this is a focused Detail/Transactional page) -->
+<main class="flex-grow w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+<!-- Back Action -->
+<a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors mb-8 group w-fit" href="index.html">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+<span class="font-body-md" data-i18n="返回书架 (Back to Shelves)">返回书架 (Back to Shelves)</span>
+</a>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+<!-- Left Column: Book Cover & Status -->
+<div class="lg:col-span-4 flex flex-col gap-8 -rotate-1">
+<!-- Book Cover Card -->
+<div class="bg-surface-container-lowest p-4 shadow-paper torn-edge-both transform hover:rotate-0 transition-transform duration-500">
+<div class="relative aspect-[2/3] w-full overflow-hidden bg-surface-container">
+<img alt="Cover of Walden" class="w-full h-full object-cover mix-blend-multiply opacity-90" data-alt="A beautifully worn, vintage hardcover book lying on a textured wooden table. The book cover is a muted, deep forest green with faded gold embossing, suggesting age and handling. Soft, natural daylight filters in from an unseen window, highlighting the rough deckle edges of the paper. The overall mood is peaceful, rustic, and intellectual, perfectly fitting a light-mode wabi-sabi aesthetic with earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDixnKfNWxJQAx4prw9m0WBP3dIrMJVePyOuN1mIpe6MxsfwXySmXQ9oYtfKs0IggbvvqiwoTHL-15dkgKggI712Axwc7UjcsnMfycfW5dU27Vn5_4as_XC2d6TREx1-F2aFEuM3CNG8HvA_ZI0-MNSeDMCZwdnAnX2g31QkXY6_LX-HbR5551hugzWONiUfPb327w-KEsQP_U0m0F1Jxq7k1lrxItUpeVgsEEVAXNR_KRfPcbuuH6I6HQ_Pp6oxrd2TQRTUgGOjA"/>
+</div>
+<div class="mt-6 text-center">
+<h1 id="detail-title" class="font-headline-xl text-headline-xl text-primary mb-2">书籍详情</h1>
+<p id="detail-author" class="font-body-lg text-body-lg text-on-surface-variant italic"></p>
+</div>
+<!-- Chips -->
+<div id="detail-genres" class="flex flex-wrap justify-center gap-2 mt-4"></div>
+</div>
+<!-- Status & Action -->
+<div class="bg-surface-container-low p-6 torn-edge-bottom shadow-paper transform rotate-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider" data-i18n="阅读状态 (Reading Status)">阅读状态 (Reading Status)</label>
+<div class="relative">
+<select class="w-full appearance-none bg-transparent hand-drawn-border px-4 py-3 font-body-md text-primary focus:outline-none focus:ring-0 cursor-pointer">
+<option value="reading" data-i18n="正在阅读 (Currently Reading)">正在阅读 (Currently Reading)</option>
+<option value="completed" data-i18n="已读完 (Completed)">已读完 (Completed)</option>
+<option value="to-read" data-i18n="想读 (To Read)">想读 (To Read)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 font-body-lg text-primary watercolor-button flex justify-center items-center gap-2 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform" data-icon="edit">edit</span>
+                        <span data-i18n="添加笔记 (Add Note)">添加笔记 (Add Note)</span>
+                    </button>
+</div>
+</div>
+<!-- Right Column: Content -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+<!-- Quick Thoughts (Journal Style) -->
+<section class="bg-surface-container-lowest p-8 shadow-paper torn-edge-both transform rotate-1">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="history_edu">history_edu</span>
+                        灵感碎片 <span class="font-body-md text-body-md text-on-surface-variant font-normal" data-i18n="灵感碎片 (Quick Thoughts)">(Quick Thoughts)</span>
+</h2>
+<div class="ruled-lines min-h-[200px] font-body-lg text-body-lg text-on-surface leading-[32px] pt-1">
+                        在这喧嚣的世界里，《瓦尔登湖》提供了一处精神的避难所。梭罗对于极简生活的实践，并非只是逃避现实，而是一种深刻的内省。
+                        <br/>
+                        我们需要审视那些被认为是“必需品”的事物，有多少只是社会的规训？
+                        <br/>
+<span class="inline-block mt-4 text-secondary italic">"我步入丛林，因为我希望生活得有意义，我希望活得深刻，吸取生命中所有的精华..."</span>
+</div>
+</section>
+<!-- AI Reading Insight Summary -->
+<section class="bg-surface-container-lowest shadow-paper torn-edge-top transform -rotate-1 relative mt-4">
+<!-- Shimmering Border Effect for AI -->
+<div class="absolute inset-0 rounded-lg ai-shimmer-border pointer-events-none"></div>
+<div class="relative p-8 z-10 iridescent-wash">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-lg text-headline-lg text-tertiary-container flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+                                AI 读书心得总结 <span class="font-body-md text-body-md text-on-surface-variant font-normal" data-i18n="AI 读书心得总结 (AI Insight Summary)">(AI Insight Summary)</span>
+</h2>
+<span id="ai-badge" class="text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full opacity-80 mix-blend-multiply border border-tertiary-container/20">Powered by AI Muse</span>
+</div>
+<div class="space-y-8">
+<!-- Core Resonance -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2" data-i18n="核心共鸣 (Core Resonance)">
+<span class="material-symbols-outlined text-outline" data-icon="wb_twilight">wb_twilight</span>
+                                    核心共鸣 (Core Resonance)
+                                </h3>
+<ul class="space-y-3 font-body-lg text-body-lg text-on-surface-variant ml-2">
+<li class="flex items-start gap-3">
+<span class="text-secondary mt-1 select-none">✕</span>
+<span><strong>生活本质的追问：</strong> 剥离物质欲望的虚饰，直面生存的最低限度需求，寻找内心的真实平静。</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="text-secondary mt-1 select-none">✕</span>
+<span><strong>自然作为导师：</strong> 将自然界不仅视为观察对象，更视为精神修炼的道场，从四季更迭中体会生命的节律。</span>
+</li>
+</ul>
+</div>
+<!-- Idea Framework -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2" data-i18n="思想梳理 (Idea Framework)">
+<span class="material-symbols-outlined text-outline" data-icon="account_tree">account_tree</span>
+                                    思想梳理 (Idea Framework)
+                                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-high/50 p-4 hand-drawn-border transform rotate-1">
+<h4 class="font-body-md text-primary font-bold mb-2">经济篇 (Economy)</h4>
+<p class="font-body-md text-on-surface-variant text-sm">重新定义“财富”，时间与精神的自由才是真正的富足。大多数人过着“平静的绝望”的生活。</p>
+</div>
+<div class="bg-surface-container-high/50 p-4 hand-drawn-border transform -rotate-1">
+<h4 class="font-body-md text-primary font-bold mb-2">孤独篇 (Solitude)</h4>
+<p class="font-body-md text-on-surface-variant text-sm">独处并非隔绝，而是与自然、与自我进行更深层对话的必要条件。在自然中，人从不孤独。</p>
+</div>
+</div>
+</div>
+<!-- Actionable Insights -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2" data-i18n="行动启发 (Actionable Insights)">
+<span class="material-symbols-outlined text-outline" data-icon="directions_walk">directions_walk</span>
+                                    行动启发 (Actionable Insights)
+                                </h3>
+<ul class="space-y-3 font-body-lg text-body-lg text-on-surface-variant ml-2">
+<li class="flex items-start gap-3">
+<span class="w-2 h-2 rounded-full border-2 border-primary mt-2 flex-shrink-0"></span>
+<span>尝试每周进行一次“数字戒毒”，断开网络，进行一小时的无目的散步。</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-2 h-2 rounded-full border-2 border-primary mt-2 flex-shrink-0"></span>
+<span>审视近期的消费清单，区分“需要”与“想要”，减少至少一件非必要开支。</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Refresh/Regenerate Action -->
+<div class="mt-8 flex justify-end">
+<button class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+                                <span data-i18n="重新生成 (Regenerate)">重新生成 (Regenerate)</span>
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+document.addEventListener('turbo:load', function loadDetail() {
+  var params = new URLSearchParams(window.location.search);
+  var bookId = params.get('id') || 2;
+  API.getBook(bookId).then(function(b) {
+    document.getElementById('detail-title').textContent = b.title || 'Unknown';
+    document.getElementById('detail-author').textContent = b.author || '';
+    if (b.genre) {
+      var chips = document.getElementById('detail-genres');
+      chips.innerHTML = b.genre.split(',').map(function(g){return '<span class="px-3 py-1 text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant hand-drawn-border transform rotate-'+(Math.random()*3-1.5).toFixed(1)+'deg">'+g.trim()+'</span>';}).join('');
+    }
+    var sel = document.querySelector('select[class*="hand-drawn-border"]');
+    if (sel && b.status) sel.value = b.status;
+  }).catch(function(){});
+});
+</script>
+<!-- SideNavBar / BottomNavBar suppressed for Detail view -->
+</body></html>

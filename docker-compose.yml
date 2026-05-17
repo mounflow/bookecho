@@ -1,0 +1,8 @@
+services:
+  bookecho:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./bookecho.db:/app/bookecho.db
+    restart: unless-stopped

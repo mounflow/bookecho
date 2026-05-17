@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="仪表盘 - BookEcho">仪表盘 - BookEcho</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@7.3.0/dist/turbo.es2017-umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#fcf9f0",
+                        "outline-variant": "#d0c4be",
+                        "secondary-fixed": "#e1e6c1",
+                        "secondary": "#5c6144",
+                        "surface": "#fcf9f0",
+                        "on-secondary-fixed": "#191d07",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#c5caa6",
+                        "on-surface": "#1c1c17",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e5e2da",
+                        "on-primary-fixed": "#1e1b19",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#ebe8df",
+                        "on-secondary-fixed-variant": "#44492e",
+                        "inverse-surface": "#31312b",
+                        "on-secondary-container": "#626749",
+                        "tertiary-container": "#2c1700",
+                        "surface-container-low": "#f6f3ea",
+                        "tertiary-fixed": "#ffdcbc",
+                        "surface-variant": "#e5e2da",
+                        "inverse-on-surface": "#f4f1e8",
+                        "primary-fixed": "#e9e1dd",
+                        "secondary-container": "#e1e6c1",
+                        "outline": "#7e7570",
+                        "primary": "#000000",
+                        "surface-bright": "#fcf9f0",
+                        "on-primary-fixed-variant": "#4a4643",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#f1eee5",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#b17837",
+                        "on-surface-variant": "#4d4540",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "on-primary-container": "#888380",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#625d5b",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dddad1",
+                        "on-background": "#1c1c17",
+                        "primary-container": "#1e1b19",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#fcb971",
+                        "inverse-primary": "#ccc5c2",
+                        "primary-fixed-dim": "#ccc5c2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Manrope"],
+                        "headline-xl": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "body-lg": ["Manrope"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "label-sm": ["Manrope"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .torn-edge {
+            clip-path: polygon(0% 2%, 5% 0%, 15% 3%, 25% 1%, 35% 4%, 45% 0%, 55% 3%, 65% 1%, 75% 4%, 85% 0%, 95% 2%, 100% 0%, 100% 98%, 95% 100%, 85% 97%, 75% 100%, 65% 98%, 55% 100%, 45% 97%, 35% 100%, 25% 98%, 15% 100%, 5% 98%, 0% 100%);
+        }
+        .torn-edge-alt {
+            clip-path: polygon(0% 0%, 8% 2%, 16% 0%, 24% 3%, 32% 1%, 40% 4%, 48% 0%, 56% 2%, 64% 0%, 72% 3%, 80% 1%, 88% 4%, 96% 0%, 100% 2%, 100% 100%, 92% 98%, 84% 100%, 76% 97%, 68% 99%, 60% 96%, 52% 100%, 44% 98%, 36% 100%, 28% 97%, 20% 99%, 12% 96%, 4% 100%, 0% 98%);
+        }
+        .torn-edge-vertical {
+            clip-path: polygon(0% 0%, 100% 0%, 98% 10%, 100% 20%, 97% 30%, 100% 40%, 98% 50%, 100% 60%, 97% 70%, 100% 80%, 98% 90%, 100% 100%, 0% 100%);
+        }
+        .pencil-stroke {
+            background: repeating-linear-gradient(
+                -45deg,
+                #1c1c17,
+                #1c1c17 2px,
+                transparent 2px,
+                transparent 4px
+            );
+        }
+        .bg-texture {
+            background-color: #fcf9f0;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.05"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md bg-texture min-h-screen flex flex-col md:flex-row">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden w-full top-0 bg-background border-b border-outline-variant/30 shadow-[0_4px_12px_rgba(45,42,36,0.1)] z-50 fixed torn-edge-vertical" style="clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 90% 100%, 80% 96%, 70% 100%, 60% 95%, 50% 100%, 40% 96%, 30% 100%, 20% 95%, 10% 100%, 0% 96%); border-bottom-width: 0;">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-[1200px] mx-auto">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight font-bold">BookEcho</h1>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:bg-secondary-container/50 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-full py-8 space-y-6 fixed left-0 top-0 w-[280px] z-40 bg-surface-container-low border-r-[3px] border-outline-variant [clip-path:polygon(0%_0%,100%_0%,96%_5%,100%_12%,95%_20%,100%_28%,97%_35%,100%_45%,94%_55%,100%_65%,96%_75%,100%_85%,94%_92%,100%_100%,0%_100%)] shadow-[10px_0_30px_rgba(45,42,36,0.08)]">
+<div class="px-8 mb-8 text-center">
+<div class="w-20 h-20 mx-auto mb-4 sketch-border rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Journal Portrait" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClVgFYCDqZbH6miasO27qbrHKRgXK6BH4Zg8Kl90PTc76WO26reJUPjUQTrxrbmmteCgNgpJE6XL-euUgUgMWJ5unfCy-xtyFfqQYl1IvrXWaOA5YF30DLIF0mxE9MbtSkTfqfEGJVBvWkDDcYqFiAJFXinaWSnc_ePBvmhPi477jEmGZ03BrXtFblT6ISPveNv8g9VpIpeeIQWVI27b_dZU8G-eqlMRG5aGO0w5-VaXb9p0TDVHU3XYSuC4XCjF-fc_i5j29hbQ"/>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-tertiary mb-1">BookEcho</h1>
+<p class="font-body-md text-body-md text-on-surface-variant italic">The Ritual of Reading</p>
+</div>
+<div class="flex-grow px-4 space-y-2">
+<a class="flex items-center gap-4 bg-secondary-fixed text-on-secondary-fixed rounded-full px-6 py-3 -rotate-1 shadow-sm transition-all scale-95 font-bold" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book_2</span>
+<span>Library (书库)</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest rounded-full" href="notebook.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span>Notebook (笔记)</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest rounded-full" href="rituals.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_stories</span>
+<span>Rituals (仪式)</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest rounded-full" href="chronicles.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history_edu</span>
+<span>Chronicles (年表)</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:rotate-1 transition-transform hover:text-primary hover:bg-surface-container-highest rounded-full" href="settings.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings (设置)</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop pt-24 md:pt-12 pb-32 md:pb-12 md:ml-[280px]">
+<header class="mb-12">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4 rotate-[-1deg]" data-i18n="仪表盘">仪表盘</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" data-i18n="欢迎回来。静心阅读，记录思绪。">欢迎回来。静心阅读，记录思绪。</p>
+<div id="dash-stats"></div>
+<script>
+document.addEventListener('turbo:load', function loadDash() {
+  API.getDashboard().then(function(d) {
+    var html = '<section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"><div class="bg-surface-container-high p-8 torn-edge shadow-[0_8px_24px_rgba(45,42,36,0.1)] rotate-[-1deg] flex flex-col justify-center items-center relative overflow-hidden"><div class="absolute inset-0 bg-[url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48L3JlY3Q+PHBhdGggZD0iTTAgMEw4IDhaTTggMEwwIDhaIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIwLjA1IiBzdHJva2Utd2lkdGg9IjEiPjwvcGF0aD48L3N2Zz4=)] opacity-30"></div><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2 z-10" data-i18n="阅读进度">阅读进度</span><span class="font-headline-xl text-headline-xl text-primary z-10" style="font-size:64px">'+d.reading_progress+'%</span></div><div class="bg-secondary-container p-8 torn-edge-alt shadow-[0_8px_24px_rgba(45,42,36,0.1)] rotate-[1.5deg] flex flex-col justify-center items-center relative"><span class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-widest mb-2" data-i18n="已读数量">已读数量</span><span class="font-headline-xl text-headline-xl text-secondary z-10" style="font-size:64px">'+d.books_read+'</span><span class="text-on-secondary-fixed-variant mt-2" data-i18n="本">本</span></div></section>';
+    document.getElementById('dash-stats').innerHTML = html;
+  }).catch(function(){});
+});
+</script>
+</header>
+<!-- Top Metrics -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+<div class="bg-surface-container-high p-8 torn-edge shadow-[0_8px_24px_rgba(45,42,36,0.1)] rotate-[-1deg] flex flex-col justify-center items-center relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=')] opacity-30"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2 z-10" data-i18n="阅读进度">阅读进度</span>
+<span class="font-headline-xl text-headline-xl text-primary z-10" style="font-size: 64px;">75%</span>
+</div>
+<div class="bg-secondary-container p-8 torn-edge-alt shadow-[0_8px_24px_rgba(45,42,36,0.1)] rotate-[1.5deg] flex flex-col justify-center items-center relative">
+<span class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-widest mb-2" data-i18n="已读数量">已读数量</span>
+<span class="font-headline-xl text-headline-xl text-secondary z-10" style="font-size: 64px;">12</span>
+<span class="text-on-secondary-fixed-variant mt-2" data-i18n="本">本</span>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Currently Reading (Large Area) -->
+<div class="md:col-span-8 bg-surface-container-highest p-8 md:p-12 torn-edge shadow-[0_12px_32px_rgba(45,42,36,0.12)] rotate-[0.5deg]">
+<h3 class="font-headline-md text-headline-md text-primary mb-8 border-b-2 border-outline-variant/50 pb-2 inline-block" data-i18n="正在阅读">正在阅读</h3>
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+<!-- Polaroid Style Cover -->
+<div class="bg-surface p-4 pb-12 shadow-lg rotate-[-2deg] w-48 shrink-0 relative">
+<img alt="The Courage to Be Disliked Cover" class="w-full h-auto grayscale-[20%] sepia-[10%] object-cover aspect-[2/3]" data-alt="A vintage, close-up photograph of a classic book cover lying on a textured wooden table. The lighting is soft, warm, and natural, creating a nostalgic and contemplative mood. The scene fits perfectly into a tactile, wabi-sabi inspired interface with muted earthy tones and subtle analog imperfections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlECChbotJXPA5FkmXkrGaOwr_0wP2FOX6SUPePXCbgt6FgHP8MHvpj6yU2OMxv4ycw9T8C_F9csFQ-Uc6EqZK9zbzZGCnkLosMNPFTWI82j9EgAVKL0m_OwPYXY-Uu4DsBKkoya5CBGco3VGN1gfSmS6uE-t98XbGO9waFSBSfmNSMiMNAAs1w9SelLVSzc_hPf5xe33egJmB1YTWVCcHtDx8bEGDdpJlPidB6m_OvSSwhLEPDF7IxWF7aTlwmI5GpJeZgQ906w"/>
+<p class="absolute bottom-3 left-0 w-full text-center font-label-sm text-on-surface-variant font-handwriting">被讨厌的勇气</p>
+</div>
+<div class="flex-1 space-y-6">
+<div>
+<h4 class="font-headline-lg text-headline-lg text-primary mb-2">被讨厌的勇气</h4>
+<p class="font-body-lg text-body-lg text-on-surface-variant">岸见一郎 / 古贺史健</p>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-sm text-on-surface-variant">
+<span>进度</span>
+<span>150 / 280 页</span>
+</div>
+<div class="w-full h-4 bg-surface-variant rounded-full overflow-hidden border border-outline/20">
+<div class="h-full w-[53%] pencil-stroke"></div>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 torn-edge hover:bg-surface-tint transition-colors rotate-[-1deg] shadow-md" onclick="window.location.href='book-detail.html'">
+                            继续阅读
+                        </button>
+</div>
+</div>
+</div>
+<!-- Deep Reading & Quick Note (Sidebar Area) -->
+<div class="md:col-span-4 flex flex-col gap-8">
+<!-- Deep Reading Card -->
+<div class="bg-inverse-surface text-inverse-on-surface p-8 torn-edge-alt shadow-[0_8px_24px_rgba(0,0,0,0.2)] rotate-[-1.5deg]">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary-fixed">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md text-tertiary-fixed">深度思考</h3>
+</div>
+<p class="font-body-md text-body-md text-surface-container-low mb-6 opacity-90 italic">
+                        "决定我们自身的不是过去的经历，而是我们自己赋予经历的意义。"
+                    </p>
+<button class="text-tertiary-fixed border-b border-tertiary-fixed pb-1 hover:text-white transition-colors">
+                        查看更多感悟
+                    </button>
+</div>
+<!-- Quick Note -->
+<div class="bg-secondary-fixed p-6 torn-edge shadow-md rotate-[2deg] flex-1 min-h-[200px] relative">
+<div class="absolute top-2 right-4 text-on-secondary-fixed/30 font-headline-xl">"</div>
+<h3 class="font-label-sm text-label-sm text-on-secondary-fixed uppercase tracking-widest mb-4">随笔便签</h3>
+<div class="w-full h-[1px] bg-on-secondary-fixed/20 mb-4 rotate-[-0.5deg]"></div>
+<p class="font-body-md text-body-md text-on-secondary-fixed leading-loose relative z-10" contenteditable="true">
+                        自由就是不再寻求他人的认可...
+                    </p>
+<div class="w-full h-[1px] bg-on-secondary-fixed/20 mt-4 rotate-[0.5deg]"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface rounded-t-xl shadow-[0_-8px_20px_rgba(45,42,36,0.12)]" style="clip-path: polygon(0% 15%, 5% 0%, 15% 10%, 25% 2%, 35% 12%, 50% 0%, 65% 10%, 75% 3%, 85% 12%, 100% 0%, 100% 100%, 0% 100%);">
+<div class="flex justify-around items-center px-margin-mobile pb-6 pt-8">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="index.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shelves</span>
+<span class="font-label-sm text-label-sm mt-1">书架</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full p-3 -rotate-2 scale-110 active:scale-90 duration-150" href="notebook.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">ink_highlighter</span>
+<span class="font-label-sm text-label-sm mt-1">记录</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="notebook.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-1">AI 灵感</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant p-2 hover:scale-105 transition-transform" href="settings.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-sm text-label-sm mt-1">设置</span>
+</a>
+</div>
+</nav>
+</body></html>
